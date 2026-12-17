@@ -147,7 +147,7 @@ class _BrowsePageState extends State<BrowsePage> {
             actions: const [
               BrowseSortButton(),
               HomeLayoutButton(),
-              SyncingButton(),
+              // Poszol: nincs szinkron gomb
             ],
           ),
           SliverToBoxAdapter(

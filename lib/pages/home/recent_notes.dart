@@ -136,7 +136,7 @@ class _RecentPageState extends State<RecentPage> {
                   bottom: 16,
                 ),
               ),
-              actions: const [HomeLayoutButton(), SyncingButton()],
+              actions: const [HomeLayoutButton()], // Poszol: nincs szinkron gomb
             ),
           ),
           if (failed) ...[

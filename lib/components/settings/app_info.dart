@@ -54,27 +54,12 @@ class const AppInfo({super.key}) extends StatelessWidget {
     applicationLegalese: t.appInfo.licenseNotice(buildYear: buildYear),
     children: [
       const SizedBox(height: 10),
-      if (!Platform.isIOS && !Platform.isMacOS)
-        // Apple rejected the app for having donations not through the App Store
-        TextButton(
-          onPressed: () => launchUrl(sponsorUrl),
-          child: SizedBox(
-            width: double.infinity,
-            child: Text(t.appInfo.sponsorButton),
-          ),
-        ),
+      // Poszol: nincs támogatás-kérés.
       TextButton(
         onPressed: () => launchUrl(licenseUrl),
         child: SizedBox(
           width: double.infinity,
           child: Text(t.appInfo.licenseButton),
-        ),
-      ),
-      TextButton(
-        onPressed: () => launchUrl(privacyPolicyUrl),
-        child: SizedBox(
-          width: double.infinity,
-          child: Text(t.appInfo.privacyPolicyButton),
         ),
       ),
     ],

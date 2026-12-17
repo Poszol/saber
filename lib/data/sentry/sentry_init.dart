@@ -18,7 +18,8 @@ export 'package:sentry_flutter/sentry_flutter.dart' show SentryWidget;
 /// - false on Linux (except in tests)
 /// - true otherwise
 @pragma('vm:platform-const-if', !kDebugMode)
-bool get isSentryAvailable => !Platform.isLinux || isThisATest;
+// Poszol: nincs hibajelentés-küldés, nincs beleegyezés-kérdés.
+bool get isSentryAvailable => false;
 
 /// Whether Sentry was initialized when the app started.
 ///

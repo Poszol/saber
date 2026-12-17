@@ -143,7 +143,8 @@ class _SettingsPageState extends State<SettingsPage> {
     platform = Theme.of(context).platform;
     final cupertino = platform.isCupertino;
 
-    final requiresManualUpdates = FlavorConfig.appStore.isEmpty;
+    // Poszol: nincs frissítés-keresés, így a beállítása sem kell.
+    const requiresManualUpdates = false;
 
     final materialIcon = switch (defaultTargetPlatform) {
       .windows => FontAwesomeIcons.windows,
@@ -171,25 +172,14 @@ class _SettingsPageState extends State<SettingsPage> {
                   bottom: 16,
                 ),
               ),
-              actions: [
-                if (UpdateManager.status.value != .upToDate)
-                  IconButton(
-                    tooltip: t.home.tooltips.showUpdateDialog,
-                    icon: const Icon(Icons.system_update),
-                    onPressed: () {
-                      UpdateManager.showUpdateDialog(
-                        context,
-                        userTriggered: true,
-                      );
-                    },
-                  ),
-              ],
+              // Poszol: nincs frissítés-ajánló gomb.
+              actions: const [],
             ),
           ),
           SliverSafeArea(
             sliver: SliverList.list(
               children: [
-                const NextcloudProfile(),
+                // Poszol: nincs Saber-fiók / felhő-szinkron doboz.
                 const Padding(padding: .all(8), child: AppInfo()),
                 SettingsSubtitle(subtitle: t.settings.prefCategories.general),
                 SettingsDropdown(
