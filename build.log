@@ -1,0 +1,458 @@
+== df
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   49G   97G  34% /
+/dev/root       145G   49G   97G  34% /
+== flutter
+/home/runner/work/saber/saber/submodules/flutter/bin/flutter
+Downloading Linux x64 Dart SDK from Flutter engine 243fd893673d44defeb76ee3f6d310a5f386b419...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100 254.8M 100 254.8M   0      0 280.5M      0                              0100 254.8M 100 254.8M   0      0 280.4M      0                              0100 254.8M 100 254.8M   0      0 280.4M      0                              0
+Building flutter tool...
+Resolving dependencies...
+Downloading packages...
++ _fe_analyzer_shared 107.0.0 (112.0.0 available)
++ analyzer 14.3.0 (14.8.0 available)
++ archive 3.6.1 (4.7.1 available)
++ args 2.7.0
++ async 2.13.1
++ boolean_selector 2.1.2
++ browser_launcher 1.2.0
++ built_collection 5.1.2 (6.0.0 available)
++ built_value 8.13.0 (8.13.1 available)
++ checked_yaml 2.0.4
++ cli_config 0.2.0
++ clock 1.1.3
++ code_assets 2.1.0 (2.2.0 available)
++ code_builder 4.12.0 (4.13.0 available)
++ collection 1.19.1
++ completion 1.0.2
++ convert 3.1.2
++ coverage 1.15.1 (1.16.2 available)
++ crypto 3.0.7 (3.0.8 available)
++ csslib 1.0.2
++ dap 1.4.0
++ dap_adapters 1.1.0
++ dart_service_protocol_shared 0.0.3
++ dart_style 3.1.13 (3.1.14 available)
++ data_assets 0.20.0
++ dds 5.4.0 (6.0.0 available)
++ dds_service_extensions 2.1.0
++ devtools_shared 13.1.0 (15.0.0 available)
++ dtd 4.0.0
++ dwds 27.2.1 (28.0.0 available)
++ extension_discovery 2.1.0 (2.1.1 available)
++ fake_async 1.3.3
++ ffi 2.2.0
++ file 7.0.1
++ file_testing 3.1.0
++ fixnum 1.1.1
++ flutter_template_images 5.0.0 (5.0.1 available)
++ frontend_server_client 4.0.0 (4.2.0 available)
++ glob 2.2.0
++ graphs 2.3.2
++ hooks 2.2.0
++ hooks_runner 1.6.4 (2.0.0 available)
++ html 0.15.7 (0.15.8 available)
++ http 1.6.0 (1.7.0 available)
++ http_multi_server 3.2.2 (3.2.3 available)
++ http_parser 4.1.2 (4.1.3 available)
++ intl 0.20.3
++ io 1.1.0
++ json_annotation 4.12.0
++ json_rpc_2 4.1.0
++ logging 1.3.0
++ matcher 0.12.20
++ meta 1.19.0
++ mime 2.1.0
++ multicast_dns 0.3.3+1
++ mustache_template 2.0.6
++ native_stack_traces 0.6.1 (0.7.3 available)
++ node_preamble 2.0.2
++ package_config 2.2.0 (3.0.0 available)
++ path 1.9.1
++ petitparser 7.1.0 (7.3.0 available)
++ platform 3.2.0
++ pool 1.5.3
++ process 5.0.6
++ pub_semver 2.2.1
++ pubspec_parse 1.6.0 (1.7.0 available)
++ record_use 1.1.1
++ shelf 1.4.2 (1.4.3 available)
++ shelf_packages_handler 3.0.2 (3.0.3 available)
++ shelf_proxy 1.0.5
++ shelf_static 1.1.3 (1.2.1 available)
++ shelf_web_socket 3.0.0
++ source_map_stack_trace 2.1.2
++ source_maps 0.10.14
++ source_span 1.10.2
++ sprintf 7.0.0
++ sse 4.2.0 (5.0.0 available)
++ stack_trace 1.12.2
++ standard_message_codec 0.0.1+5
++ stream_channel 2.1.4
++ string_scanner 1.4.1
++ sync_http 0.3.1 (0.3.2 available)
++ term_glyph 1.2.2
++ test 1.32.0 (1.34.0 available)
++ test_api 0.7.14 (0.7.16 available)
++ test_core 0.6.20 (0.6.22 available)
++ typed_data 1.4.0
++ unified_analytics 8.0.18 (8.4.0 available)
++ uuid 4.6.0 (4.7.0 available)
++ vm_service 15.3.0 (15.4.0 available)
++ vm_service_interface 2.0.1
++ vm_snapshot_analysis 0.7.6
++ watcher 1.2.1
++ web 1.1.1 (1.1.2 available)
++ web_socket 1.0.1
++ web_socket_channel 3.0.3
++ webdriver 3.2.0
++ webkit_inspection_protocol 1.2.1
++ xml 6.6.1 (7.2.0 available)
++ yaml 3.1.4
++ yaml_edit 2.2.4
+Changed 101 dependencies!
+38 packages have newer versions incompatible with dependency constraints.
+Try `dart pub outdated` for more information.
+Flutter 3.50.2 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision 7ba05ddf9b (13 days ago) • 2026-12-04 15:16:04 -0800
+Engine • hash 30b324ad2b91dcbebcffcb12b29235730e06170e (revision 243fd89367) (14 days ago) • 2026-12-02 22:13:26.000Z
+Tools • Dart 3.14.2 • DevTools 2.61.0
+Setting "cli-animations" value to "false".
+
+You may need to restart any open editors for them to read new settings.
+== kézírás-tesztek
+[1/10] Material Fonts                                              283ms
+[2/10] Gradle Wrapper                                               29ms
+[3/10] Flutter SDK
+  ├─ [1/5] sky_engine                                              110ms
+  ├─ [2/5] flutter_gpu                                              60ms
+  ├─ [3/5] flutter_patched_sdk                                     162ms
+  ├─ [4/5] flutter_patched_sdk_product                             156ms
+  └─ [5/5] linux-x64                                               609ms
+[10/10] linux-x64/font-subset                                       64ms
+Resolving dependencies...
+Downloading packages...
+  android_file_picker 2.2.1 (2.4.1 available)
+  archive 4.0.9 (4.7.1 available)
+  asn1lib 1.6.8 (1.6.9 available)
+  assorted_layout_widgets 11.0.0 (13.3.3 available)
+  background_downloader 9.6.6 (9.8.0 available)
+  bidi 2.0.13 (3.0.0 available)
+  built_collection 5.1.2 (6.0.0 available)
+  built_value 8.13.0 (8.13.1 available)
+  cli_util 0.6.1 (0.6.2 available)
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_ui 1.1.7 (1.1.8 available)
+  decimal 3.2.6 (3.2.7 available)
+  equatable 2.1.0 (3.0.0 available)
+  file_picker 13.4.1 (13.6.3 available)
+  file_picker_darwin 2.5.2 (2.7.1 available)
+  file_picker_linux 2.0.5 (2.1.0 available)
+  file_picker_platform_interface 4.3.0 (4.5.0 available)
+  file_picker_web 4.2.2 (4.4.0 available)
+  flutter_keyboard_visibility_linux 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_macos 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_platform_interface 2.0.0 (3.0.0 available)
+  flutter_keyboard_visibility_windows 1.0.0 (2.0.0 available)
+! flutter_quill 11.6.0 from git https://github.com/adil192/flutter-quill.git at 29918f (overridden)
+  flutter_sharing_intent 2.0.4 (3.1.1 available)
+  flutter_staggered_grid_view 0.7.0 (0.8.0 available)
+  flutter_svg 2.5.0 (2.6.0 available)
+  flutter_web_auth_2 6.0.0 (6.1.0 available)
+! flutter_web_auth_2_desktop_webview 0.0.0 from git https://github.com/ThexXTURBOXx/flutter_web_auth_2 at ecee58 in flutter_web_auth_2_desktop_webview_stub (overridden)
+  go_router 18.1.4 (18.2.1 available)
+  html 0.15.7 (0.15.8 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  image 4.10.2 (4.13.1 available)
+  injector 3.0.0 (4.0.0 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_flutter 1.1.0 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  markdown 7.3.1 (7.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.11.1 (1.14.0 available)
+  native_toolchain_c 0.19.3 (0.19.6 available)
+! native_toolchain_rust 1.0.6 from git https://github.com/GregoryConrad/native_toolchain_rust.git at 611302 in native_toolchain_rust (overridden)
+  objective_c 9.5.0 (9.6.4 available)
+  pdf 3.12.0 (3.13.1 available)
+  pdfium_dart 0.4.3 (0.4.4 available)
+  pdfium_flutter 0.4.3 (0.4.4 available)
+  pdfrx 3.0.0 (3.7.0 available)
+  pdfrx_engine 0.9.3 (0.10.7 available)
+  permission_handler 13.0.2 (13.1.1 available)
+  permission_handler_android 14.1.1 (14.2.1 available)
+  permission_handler_apple 9.6.5 (9.7.0 available)
+  permission_handler_html 0.1.4+1 (0.1.5 available)
+  permission_handler_platform_interface 4.4.1 (4.5.0 available)
+  permission_handler_windows 0.2.4 (0.2.8 available)
+  petitparser 7.1.0 (7.3.0 available)
+  pointycastle 3.9.1 (4.0.0 available)
+  printing 5.14.3 (5.15.1 available)
+  provider 6.1.5+1 (6.1.6 available)
+  qr 3.0.3 (4.0.1 available)
+  rational 2.2.3 (2.3.0 available)
+  screen_retriever 0.2.2 (0.4.2 available)
+  sentry 10.6.0 (10.8.0 available)
+  sentry_dart_plugin 3.6.0 (3.7.0 available)
+  sentry_flutter 10.6.0 (10.8.0 available)
+  sentry_logging 10.6.0 (10.8.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  slang 4.19.2 (4.19.4 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.6.1+1 (3.6.1+3 available)
+  test_api 0.7.14 (0.7.16 available)
+  timezone 0.10.1 (0.11.2 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_graphics 1.3.1 (1.3.2 available)
+  vector_graphics_compiler 1.3.6 (1.3.9 available)
+  window_manager 0.5.2 (0.7.2 available)
+  windows_file_picker 2.0.2 (2.2.0 available)
+  xml 6.6.1 (7.2.0 available)
+Got dependencies!
+76 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+File modified during build. Build must be rerun.
+
+::group::✅ Passing tests
+✅ two lines of letters with accents above them form two lines, in writing order
+✅ a lone accent between two lines goes to the line below
+✅ accents and case do not matter in search
+::endgroup::
+
+🎉 3 tests passed.
+OCR_TEST_EXIT=0
+[1/1] Android SDK
+  ├─ [1/6] android-arm-profile/linux-x64                           199ms
+  ├─ [2/6] android-arm-release/linux-x64                            85ms
+  ├─ [3/6] android-arm64-profile/linux-x64                          79ms
+  ├─ [4/6] android-arm64-release/linux-x64                          66ms
+  ├─ [5/6] android-x64-profile/linux-x64                            68ms
+  └─ [6/6] android-x64-release/linux-x64                            60ms
+Resolving dependencies...
+Downloading packages...
+  android_file_picker 2.2.1 (2.4.1 available)
+  archive 4.0.9 (4.7.1 available)
+  asn1lib 1.6.8 (1.6.9 available)
+  assorted_layout_widgets 11.0.0 (13.3.3 available)
+  background_downloader 9.6.6 (9.8.0 available)
+  bidi 2.0.13 (3.0.0 available)
+  built_collection 5.1.2 (6.0.0 available)
+  built_value 8.13.0 (8.13.1 available)
+  cli_util 0.6.1 (0.6.2 available)
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_ui 1.1.7 (1.1.8 available)
+  decimal 3.2.6 (3.2.7 available)
+  equatable 2.1.0 (3.0.0 available)
+  file_picker 13.4.1 (13.6.3 available)
+  file_picker_darwin 2.5.2 (2.7.1 available)
+  file_picker_linux 2.0.5 (2.1.0 available)
+  file_picker_platform_interface 4.3.0 (4.5.0 available)
+  file_picker_web 4.2.2 (4.4.0 available)
+  flutter_keyboard_visibility_linux 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_macos 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_platform_interface 2.0.0 (3.0.0 available)
+  flutter_keyboard_visibility_windows 1.0.0 (2.0.0 available)
+! flutter_quill 11.6.0 from git https://github.com/adil192/flutter-quill.git at 29918f (overridden)
+  flutter_sharing_intent 2.0.4 (3.1.1 available)
+  flutter_staggered_grid_view 0.7.0 (0.8.0 available)
+  flutter_svg 2.5.0 (2.6.0 available)
+  flutter_web_auth_2 6.0.0 (6.1.0 available)
+! flutter_web_auth_2_desktop_webview 0.0.0 from git https://github.com/ThexXTURBOXx/flutter_web_auth_2 at ecee58 in flutter_web_auth_2_desktop_webview_stub (overridden)
+  go_router 18.1.4 (18.2.1 available)
+  html 0.15.7 (0.15.8 available)
+  http 1.6.0 (1.7.0 available)
+  http_parser 4.1.2 (4.1.3 available)
+  image 4.10.2 (4.13.1 available)
+  injector 3.0.0 (4.0.0 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_flutter 1.1.0 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  markdown 7.3.1 (7.4.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  material_ui 1.11.1 (1.14.0 available)
+  native_toolchain_c 0.19.3 (0.19.6 available)
+! native_toolchain_rust 1.0.6 from git https://github.com/GregoryConrad/native_toolchain_rust.git at 611302 in native_toolchain_rust (overridden)
+  objective_c 9.5.0 (9.6.4 available)
+  pdf 3.12.0 (3.13.1 available)
+  pdfium_dart 0.4.3 (0.4.4 available)
+  pdfium_flutter 0.4.3 (0.4.4 available)
+  pdfrx 3.0.0 (3.7.0 available)
+  pdfrx_engine 0.9.3 (0.10.7 available)
+  permission_handler 13.0.2 (13.1.1 available)
+  permission_handler_android 14.1.1 (14.2.1 available)
+  permission_handler_apple 9.6.5 (9.7.0 available)
+  permission_handler_html 0.1.4+1 (0.1.5 available)
+  permission_handler_platform_interface 4.4.1 (4.5.0 available)
+  permission_handler_windows 0.2.4 (0.2.8 available)
+  petitparser 7.1.0 (7.3.0 available)
+  pointycastle 3.9.1 (4.0.0 available)
+  printing 5.14.3 (5.15.1 available)
+  provider 6.1.5+1 (6.1.6 available)
+  qr 3.0.3 (4.0.1 available)
+  rational 2.2.3 (2.3.0 available)
+  screen_retriever 0.2.2 (0.4.2 available)
+  sentry 10.6.0 (10.8.0 available)
+  sentry_dart_plugin 3.6.0 (3.7.0 available)
+  sentry_flutter 10.6.0 (10.8.0 available)
+  sentry_logging 10.6.0 (10.8.0 available)
+  shared_preferences_foundation 2.5.7 (2.6.2 available)
+  slang 4.19.2 (4.19.4 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.6.1+1 (3.6.1+3 available)
+  test_api 0.7.14 (0.7.16 available)
+  timezone 0.10.1 (0.11.2 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_graphics 1.3.1 (1.3.2 available)
+  vector_graphics_compiler 1.3.6 (1.3.9 available)
+  window_manager 0.5.2 (0.7.2 available)
+  windows_file_picker 2.0.2 (2.2.0 available)
+  xml 6.6.1 (7.2.0 available)
+Got dependencies!
+76 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleRelease'...                        
+Warning: Flutter support for your project's Kotlin version (2.4.10) will soon be dropped. Please upgrade your Kotlin version to a version of at least 2.4.20 soon.
+Alternatively, use the flag "--android-skip-build-dependency-validation" to bypass this check.
+
+Potential fix: Your project's KGP version is typically defined in the plugins block of the `settings.gradle` file (/home/runner/work/saber/saber/android/settings.gradle), by a plugin with the id of org.jetbrains.kotlin.android. 
+If you don't see a plugins block, your project was likely created with an older template version, in which case it is most likely defined in the top-level build.gradle file (/home/runner/work/saber/saber/android/build.gradle) by the ext.kotlin_version property.
+
+Loading package information...                                                  
+Loading local repository...                                                     
+[                                       ] 3% Loading local repository...        
+[                                       ] 3% Fetch remote repository...         
+[=                                      ] 3% Fetch remote repository...         
+[=                                      ] 4% Fetch remote repository...         
+[=                                      ] 5% Fetch remote repository...         
+[==                                     ] 5% Fetch remote repository...         
+[==                                     ] 6% Fetch remote repository...         
+[==                                     ] 7% Fetch remote repository...         
+[==                                     ] 7% Computing updates...               
+[===                                    ] 8% Computing updates...               
+[===                                    ] 10% Computing updates...              
+[===                                    ] 10% Installing NDK (Side by side) 28.2
+[===                                    ] 10% Downloading android-ndk-r28c-linux
+[====                                   ] 10% Downloading android-ndk-r28c-linux
+[====                                   ] 11% Downloading android-ndk-r28c-linux
+[====                                   ] 12% Downloading android-ndk-r28c-linux
+[=====                                  ] 13% Downloading android-ndk-r28c-linux
+[=====                                  ] 14% Downloading android-ndk-r28c-linux
+[=====                                  ] 15% Downloading android-ndk-r28c-linux
+[======                                 ] 15% Downloading android-ndk-r28c-linux
+[======                                 ] 16% Downloading android-ndk-r28c-linux
+[======                                 ] 17% Downloading android-ndk-r28c-linux
+[=======                                ] 18% Downloading android-ndk-r28c-linux
+[=======                                ] 19% Downloading android-ndk-r28c-linux
+[=======                                ] 20% Downloading android-ndk-r28c-linux
+[========                               ] 20% Downloading android-ndk-r28c-linux
+[========                               ] 21% Downloading android-ndk-r28c-linux
+[========                               ] 22% Downloading android-ndk-r28c-linux
+[=========                              ] 23% Downloading android-ndk-r28c-linux
+[=========                              ] 24% Downloading android-ndk-r28c-linux
+[=========                              ] 25% Downloading android-ndk-r28c-linux
+[==========                             ] 25% Downloading android-ndk-r28c-linux
+[==========                             ] 26% Downloading android-ndk-r28c-linux
+[==========                             ] 27% Downloading android-ndk-r28c-linux
+[===========                            ] 28% Downloading android-ndk-r28c-linux
+[===========                            ] 29% Downloading android-ndk-r28c-linux
+[===========                            ] 30% Downloading android-ndk-r28c-linux
+[============                           ] 30% Downloading android-ndk-r28c-linux
+[============                           ] 31% Downloading android-ndk-r28c-linux
+[============                           ] 32% Downloading android-ndk-r28c-linux
+[============                           ] 33% Downloading android-ndk-r28c-linux
+[============                           ] 33% Unzipping...                      
+[============                           ] 33% Unzipping... android-ndk-r28c/    
+[============                           ] 33% Unzipping... android-ndk-r28c/READ
+[=============                          ] 33% Unzipping... android-ndk-r28c/READ
+[=============                          ] 33% Unzipping... android-ndk-r28c/meta
+[=============                          ] 33% Unzipping... android-ndk-r28c/shad
+[=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+[=============                          ] 33% Unzipping... android-ndk-r28c/wrap
+[=============                          ] 33% Unzipping... android-ndk-r28c/ndk-
+[=============                          ] 33% Unzipping... android-ndk-r28c/tool
+[=============                          ] 34% Unzipping... android-ndk-r28c/tool
+[=============                          ] 35% Unzipping... android-ndk-r28c/tool
+[==============                         ] 35% Unzipping... android-ndk-r28c/tool
+[==============                         ] 36% Unzipping... android-ndk-r28c/tool
+[==============                         ] 37% Unzipping... android-ndk-r28c/tool
+[===============                        ] 38% Unzipping... android-ndk-r28c/tool
+[===============                        ] 39% Unzipping... android-ndk-r28c/tool
+[===============                        ] 40% Unzipping... android-ndk-r28c/tool
+[================                       ] 40% Unzipping... android-ndk-r28c/tool
+[================                       ] 41% Unzipping... android-ndk-r28c/tool
+[================                       ] 42% Unzipping... android-ndk-r28c/tool
+[=================                      ] 43% Unzipping... android-ndk-r28c/tool
+[=================                      ] 44% Unzipping... android-ndk-r28c/tool
+[=================                      ] 45% Unzipping... android-ndk-r28c/tool
+[==================                     ] 45% Unzipping... android-ndk-r28c/tool
+[==================                     ] 46% Unzipping... android-ndk-r28c/tool
+[==================                     ] 47% Unzipping... android-ndk-r28c/tool
+[===================                    ] 48% Unzipping... android-ndk-r28c/tool
+[===================                    ] 49% Unzipping... android-ndk-r28c/tool
+[===================                    ] 50% Unzipping... android-ndk-r28c/tool
+[====================                   ] 50% Unzipping... android-ndk-r28c/tool
+[====================                   ] 51% Unzipping... android-ndk-r28c/tool
+[====================                   ] 52% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 53% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 54% Unzipping... android-ndk-r28c/tool
+[=====================                  ] 54% Unzipping... android-ndk-r28c/buil
+[=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+[=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+[=====================                  ] 54% Unzipping... android-ndk-r28c/NOTI
+[=====================                  ] 54% Unzipping... android-ndk-r28c/pyth
+[=====================                  ] 54% Unzipping... android-ndk-r28c/preb
+[=====================                  ] 54% Unzipping... android-ndk-r28c/ndk-
+[=====================                  ] 54% Unzipping... android-ndk-r28c/sour
+[=====================                  ] 54% Unzipping... android-ndk-r28c/simp
+[=====================                  ] 55% Unzipping... android-ndk-r28c/simp
+[=====================                  ] 55% Unzipping... android-ndk-r28c/CHAN
+[=======================================] 100% Unzipping... android-ndk-r28c/CHA
+
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): flutter_sharing_intent, workmanager_android
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Note: /home/runner/work/saber/saber/.pub-cache/hosted/pub.dev/super_native_extensions-0.10.0-dev.2/android/src/main/java/com/superlist/super_native_extensions/DragDropHelper.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+Font asset "yaru_icons.otf" was tree-shaken, reducing it from 203588 to 976 bytes (99.5% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 15568 bytes (99.1% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialSymbolsRounded.ttf" was tree-shaken, reducing it from 15073408 to 2608 bytes (100.0% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialSymbolsOutlined.ttf" was tree-shaken, reducing it from 10643396 to 7120 bytes (99.9% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 8296 bytes (96.8% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialSymbolsSharp.ttf" was tree-shaken, reducing it from 8841308 to 2380 bytes (100.0% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "Font-Awesome-7-Free-Solid-900.otf" was tree-shaken, reducing it from 414664 to 2820 bytes (99.3% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "Font-Awesome-7-Brands-Regular-400.otf" was tree-shaken, reducing it from 215132 to 1652 bytes (99.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Running Gradle task 'assembleRelease'...                          614.4s
+✓ Built build/app/outputs/flutter-apk/app-release.apk (85.0MB)
+BUILD_EXIT=0
+== df after
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   64G   82G  44% /
+/dev/root       145G   64G   82G  44% /
