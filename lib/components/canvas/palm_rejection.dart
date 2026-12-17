@@ -120,7 +120,7 @@ class PalmRejectingScaleGestureRecognizer extends ScaleGestureRecognizer {
   PalmRejectingScaleGestureRecognizer({super.debugOwner});
 
   static const _pinchWindow = Duration(milliseconds: 250);
-  static const _movingMm = 2.0;
+  static const _movingMm = 4.0;
 
   final _palmPointers = <int>{};
   final _tracked = <int, _Tracked>{};
