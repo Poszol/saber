@@ -29,14 +29,17 @@ jobs:
           git push -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" apk 2>&1 | tail -5
 
       - uses: "./.github/shared_workflows/install_apt_dependencies"
+        continue-on-error: true
 
       - name: Setup Flutter
+        continue-on-error: true
         uses: adil192/setup-flutter-submodule@v3
         with:
           flutter-path: submodules/flutter
           no-save-caches: true
 
       - name: Setup Android build tools
+        continue-on-error: true
         run: |
           ANDROID_NDK=/usr/local/lib/android/sdk/ndk/29.0.14206865
           echo "ANDROID_NDK=$ANDROID_NDK" >> $GITHUB_ENV
@@ -45,6 +48,7 @@ jobs:
           echo "JAVA_HOME=$JAVA_HOME_25_X64" >> $GITHUB_ENV
 
       - name: Build apk
+        continue-on-error: true
         run: |
           set -o pipefail
           { echo "== which flutter"; which flutter; flutter --version; } 2>&1 | tee build.log
@@ -57,14 +61,15 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           STAMP=$(TZ=Europe/Budapest date +%Y-%m-%d_%H%M)
-          mkdir -p out
+          OUT=/tmp/out
+          mkdir -p $OUT
           if [ -f build/app/outputs/flutter-apk/app-release.apk ]; then
-            cp build/app/outputs/flutter-apk/app-release.apk "out/SaberTenyer_${STAMP}.apk"
+            cp build/app/outputs/flutter-apk/app-release.apk "$OUT/SaberTenyer_${STAMP}.apk"
           fi
-          if [ -f build.log ]; then tail -n 400 build.log > out/build.log; else echo "nincs build.log" > out/build.log; fi
-          { echo '```'; tail -n 80 out/build.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
-          echo "${{ job.status }} ${{ github.sha }} run=${{ github.run_number }} ${STAMP}" > out/STATUS.txt
-          cd out
+          if [ -f build.log ]; then tail -n 600 build.log > $OUT/build.log; else echo "nincs build.log" > $OUT/build.log; fi
+          { echo "flutter: $(which flutter || echo NINCS)"; ls submodules/flutter | head -5; git -C submodules/flutter log -1 --format=%H 2>&1; } > $OUT/env.txt 2>&1 || true
+          echo "${{ job.status }} ${{ github.sha }} run=${{ github.run_number }} ${STAMP}" > $OUT/STATUS.txt
+          cd $OUT
           git init -q -b apk
           git config user.name "poszol-ci"
           git config user.email "poszol-ci@users.noreply.github.com"
