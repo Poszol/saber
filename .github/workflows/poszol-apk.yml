@@ -28,6 +28,12 @@ jobs:
           git add . && git commit -qm "start ${{ github.run_number }}"
           git push -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" apk 2>&1 | tail -5
 
+      - name: Free disk space
+        continue-on-error: true
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/node_modules /usr/share/swift || true
+          df -h /
+
       - uses: "./.github/shared_workflows/install_apt_dependencies"
         continue-on-error: true
 
@@ -49,11 +55,21 @@ jobs:
 
       - name: Build apk
         continue-on-error: true
+        env:
+          TOKEN: ${{ github.token }}
         run: |
-          set -o pipefail
-          { echo "== which flutter"; which flutter; flutter --version; } 2>&1 | tee build.log
-          flutter config --no-cli-animations 2>&1 | tee -a build.log || true
-          flutter build apk --dart-define=UPDATE_CHECK=false 2>&1 | tee -a build.log
+          set +e
+          { echo "== df"; df -h / /tmp; echo "== flutter"; which flutter; flutter --version; } > build.log 2>&1
+          flutter config --no-cli-animations >> build.log 2>&1
+          flutter build apk --dart-define=UPDATE_CHECK=false >> build.log 2>&1
+          echo "BUILD_EXIT=$?" >> build.log
+          { echo "== df after"; df -h / /tmp; } >> build.log 2>&1
+          # a naplót azonnal visszaküldjük (ha a későbbi lépés elakadna)
+          mkdir -p /tmp/log && tail -n 800 build.log > /tmp/log/build.log
+          cd /tmp/log && git init -q -b apk-log && git add . \
+            && git -c user.name=poszol-ci -c user.email=poszol-ci@users.noreply.github.com commit -qm log \
+            && git push -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" apk-log
+          exit 0
 
       - name: Publish result to apk branch
         if: always()
