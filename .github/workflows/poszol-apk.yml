@@ -16,6 +16,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Mark start on apk branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/mark && cd /tmp/mark
+          echo "started ${{ github.sha }} run=${{ github.run_number }}" > STATUS.txt
+          git init -q -b apk
+          git config user.name "poszol-ci"
+          git config user.email "poszol-ci@users.noreply.github.com"
+          git add . && git commit -qm "start ${{ github.run_number }}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" apk 2>&1 | tail -5
+
       - uses: "./.github/shared_workflows/install_apt_dependencies"
 
       - name: Setup Flutter
