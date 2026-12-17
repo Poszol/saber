@@ -141,6 +141,27 @@ class Stows {
     true,
     volatile: !_isOnMainIsolate,
   );
+  // Poszol: tenyérvédelem (tenyérzóna + nagy érintés kiszűrése).
+  // A zóna a vászon arányaiban, ezrelékben (0..1000).
+  final palmZoneEnabled = PlainStow(
+    'palmZoneEnabled',
+    false,
+    volatile: !_isOnMainIsolate,
+  );
+  final palmZoneL = PlainStow('palmZoneL', 400, volatile: !_isOnMainIsolate);
+  final palmZoneT = PlainStow('palmZoneT', 550, volatile: !_isOnMainIsolate);
+  final palmZoneR = PlainStow('palmZoneR', 1000, volatile: !_isOnMainIsolate);
+  final palmZoneB = PlainStow('palmZoneB', 1000, volatile: !_isOnMainIsolate);
+  final palmSizeFilter = PlainStow(
+    'palmSizeFilter',
+    true,
+    volatile: !_isOnMainIsolate,
+  );
+  final palmSizeThresholdMm = PlainStow(
+    'palmSizeThresholdMm',
+    15,
+    volatile: !_isOnMainIsolate,
+  );
   final editorAutoInvert = PlainStow(
     'editorAutoInvert',
     true,

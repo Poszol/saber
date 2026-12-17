@@ -1,0 +1,61 @@
+# Poszol: tenyérvédelmes Saber APK építése, eredmény az "apk" ágra.
+name: Poszol Saber APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [tenyer]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: "./.github/shared_workflows/install_apt_dependencies"
+
+      - name: Setup Flutter
+        uses: adil192/setup-flutter-submodule@v3
+        with:
+          flutter-path: submodules/flutter
+          no-save-caches: true
+
+      - name: Setup Android build tools
+        run: |
+          ANDROID_NDK=/usr/local/lib/android/sdk/ndk/29.0.14206865
+          echo "ANDROID_NDK=$ANDROID_NDK" >> $GITHUB_ENV
+          echo "ANDROID_NDK_HOME=$ANDROID_NDK" >> $GITHUB_ENV
+          echo "ANDROID_NDK_ROOT=$ANDROID_NDK" >> $GITHUB_ENV
+          echo "JAVA_HOME=$JAVA_HOME_25_X64" >> $GITHUB_ENV
+
+      - name: Disable Flutter CLI animations
+        run: flutter config --no-cli-animations
+
+      - name: Build apk
+        run: |
+          set -o pipefail
+          flutter build apk --dart-define=UPDATE_CHECK=false 2>&1 | tee build.log
+
+      - name: Publish result to apk branch
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          STAMP=$(TZ=Europe/Budapest date +%Y-%m-%d_%H%M)
+          mkdir -p out
+          if [ -f build/app/outputs/flutter-apk/app-release.apk ]; then
+            cp build/app/outputs/flutter-apk/app-release.apk "out/SaberTenyer_${STAMP}.apk"
+          fi
+          if [ -f build.log ]; then tail -n 400 build.log > out/build.log; fi
+          echo "${{ job.status }} ${{ github.sha }} run=${{ github.run_number }} ${STAMP}" > out/STATUS.txt
+          cd out
+          git init -q -b apk
+          git config user.name "poszol-ci"
+          git config user.email "poszol-ci@users.noreply.github.com"
+          git add .
+          git commit -qm "CI ${{ github.run_number }}"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" apk

@@ -17,6 +17,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:saber/components/canvas/palm_rejection.dart';
 import 'package:vector_math/vector_math_64.dart' show Matrix4, Quad, Vector3;
 
 typedef InteractiveCanvasViewerWidgetBuilder = Widget Function(
@@ -1114,13 +1115,34 @@ class _InteractiveCanvasViewerState extends State<InteractiveCanvasViewer>
     return Listener(
       key: _parentKey,
       onPointerSignal: _receivedPointerSignal,
-      child: GestureDetector(
+      // Poszol: a sima GestureDetector helyett saját felismerő,
+      // ami a tenyeret (zóna / nagy érintés) nem veszi fel.
+      child: RawGestureDetector(
         behavior: HitTestBehavior.opaque, // Necessary when panning off screen.
-        onScaleEnd: _onScaleEnd,
-        onScaleStart: _onScaleStart,
-        onScaleUpdate: _onScaleUpdate,
-        trackpadScrollCausesScale: widget.trackpadScrollCausesScale,
-        trackpadScrollToScaleFactor: Offset(0, -1 / widget.scaleFactor),
+        gestures: <Type, GestureRecognizerFactory>{
+          PalmRejectingScaleGestureRecognizer:
+              GestureRecognizerFactoryWithHandlers<
+                PalmRejectingScaleGestureRecognizer
+              >(
+                () => PalmRejectingScaleGestureRecognizer(debugOwner: this),
+                (PalmRejectingScaleGestureRecognizer instance) {
+                  instance
+                    ..onStart = _onScaleStart
+                    ..onUpdate = _onScaleUpdate
+                    ..onEnd = _onScaleEnd
+                    ..dragStartBehavior = DragStartBehavior.start
+                    ..gestureSettings = MediaQuery.maybeGestureSettingsOf(
+                      context,
+                    )
+                    ..trackpadScrollCausesScale =
+                        widget.trackpadScrollCausesScale
+                    ..trackpadScrollToScaleFactor = Offset(
+                      0,
+                      -1 / widget.scaleFactor,
+                    );
+                },
+              ),
+        },
         child: child,
       ),
     );

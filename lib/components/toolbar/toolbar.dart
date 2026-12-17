@@ -8,6 +8,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:keybinder/keybinder.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:saber/components/canvas/palm_rejection.dart';
 import 'package:saber/components/theming/adaptive_icon.dart';
 import 'package:saber/components/theming/dynamic_material_app.dart';
 import 'package:saber/components/theming/uni_icon.dart';
@@ -447,6 +448,21 @@ class _ToolbarState extends State<Toolbar> {
                 onPressed: toggleEraser,
                 padding: buttonPadding,
                 child: const FaIcon(FontAwesomeIcons.eraser, size: 16),
+              ),
+              // Poszol: tenyérvédelem. Koppintás: tenyérzóna be/ki,
+              // hosszan nyomva: beállítások (méretszűrés, küszöb, érintések).
+              ListenableBuilder(
+                listenable: stows.palmZoneEnabled,
+                builder: (context, _) => GestureDetector(
+                  onLongPress: () => showPalmSettings(context),
+                  child: ToolbarIconButton(
+                    selected: stows.palmZoneEnabled.value,
+                    onPressed: () => stows.palmZoneEnabled.value =
+                        !stows.palmZoneEnabled.value,
+                    padding: buttonPadding,
+                    child: const Icon(Icons.back_hand),
+                  ),
+                ),
               ),
               ToolbarIconButton(
                 tooltip: t.editor.toolbar.photo,
