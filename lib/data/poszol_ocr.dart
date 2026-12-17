@@ -174,14 +174,18 @@ abstract final class PoszolOcr {
     for (final it in small) {
       if (bands.isEmpty) break;
       final c = it.$3.center.dy;
+      // ékezet és i-pont a betűje FÖLÖTT van: két sor közötti apró jelnél
+      // az alatta lévő sor erősebben húz (a távolsága 0,6-szorosan számít)
       var best = 0;
+      var bestScore = double.infinity;
       var bestDist = double.infinity;
       for (var i = 0; i < bands.length; i++) {
         final b = bands[i];
         final d = c < b.top ? b.top - c : (c > b.bottom ? c - b.bottom : 0.0);
-        final belowTie = d == bestDist && b.top > bands[best].top;
-        if (d < bestDist || belowTie) {
+        final score = c < b.top ? d * 0.6 : d;
+        if (score < bestScore) {
           best = i;
+          bestScore = score;
           bestDist = d;
         }
       }
