@@ -162,6 +162,12 @@ class Stows {
     15,
     volatile: !_isOnMainIsolate,
   );
+  // Poszol: PDF-sorszámok jegyzetenként (JSON: {jegyzet útvonala: utolsó sorszám})
+  final pdfExportCounters = PlainStow(
+    'pdfExportCounters',
+    '{}',
+    volatile: !_isOnMainIsolate,
+  );
   final editorAutoInvert = PlainStow(
     'editorAutoInvert',
     true,

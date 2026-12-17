@@ -32,13 +32,12 @@ jobs:
           echo "ANDROID_NDK_ROOT=$ANDROID_NDK" >> $GITHUB_ENV
           echo "JAVA_HOME=$JAVA_HOME_25_X64" >> $GITHUB_ENV
 
-      - name: Disable Flutter CLI animations
-        run: flutter config --no-cli-animations
-
       - name: Build apk
         run: |
           set -o pipefail
-          flutter build apk --dart-define=UPDATE_CHECK=false 2>&1 | tee build.log
+          { echo "== which flutter"; which flutter; flutter --version; } 2>&1 | tee build.log
+          flutter config --no-cli-animations 2>&1 | tee -a build.log || true
+          flutter build apk --dart-define=UPDATE_CHECK=false 2>&1 | tee -a build.log
 
       - name: Publish result to apk branch
         if: always()
@@ -50,7 +49,8 @@ jobs:
           if [ -f build/app/outputs/flutter-apk/app-release.apk ]; then
             cp build/app/outputs/flutter-apk/app-release.apk "out/SaberTenyer_${STAMP}.apk"
           fi
-          if [ -f build.log ]; then tail -n 400 build.log > out/build.log; fi
+          if [ -f build.log ]; then tail -n 400 build.log > out/build.log; else echo "nincs build.log" > out/build.log; fi
+          { echo '```'; tail -n 80 out/build.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
           echo "${{ job.status }} ${{ github.sha }} run=${{ github.run_number }} ${STAMP}" > out/STATUS.txt
           cd out
           git init -q -b apk

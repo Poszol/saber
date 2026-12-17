@@ -39,6 +39,7 @@ import 'package:saber/data/extensions/change_notifier_extensions.dart';
 import 'package:saber/data/extensions/matrix4_extensions.dart';
 import 'package:saber/data/file_manager/file_manager.dart';
 import 'package:saber/data/nextcloud/saber_syncer.dart';
+import 'package:saber/data/poszol_pdf_naming.dart';
 import 'package:saber/data/prefs.dart';
 import 'package:saber/data/tools/_tool.dart';
 import 'package:saber/data/tools/eraser.dart';
@@ -1423,11 +1424,28 @@ class EditorState extends State<Editor> {
     final pdf = await EditorExporter.generatePdf(coreInfo, context);
     final bytes = await pdf.save();
     if (!context.mounted) return;
-    await FileManager.exportFile(
-      '${coreInfo.fileName}.pdf',
-      bytes,
-      context: context,
+    // Poszol: sorszámozott, dátumos név (pl. Matek_003_2026-12-17_1047.pdf)
+    final name = PdfNaming.next(
+      noteKey: coreInfo.filePath,
+      title: coreInfo.fileName,
     );
+    if (Platform.isAndroid) {
+      // Rendszer mentőablak: a Drive-mappát egyszer kiválasztod, utána
+      // a gyakorlatban Export → PDF → Mentés.
+      final uri = await FilePicker.saveFile(
+        fileName: name,
+        bytes: bytes,
+        mimeType: 'application/pdf',
+        dialogTitle: 'PDF mentése',
+      );
+      if (uri != null && context.mounted) {
+        ScaffoldMessenger.maybeOf(
+          context,
+        )?.showSnackBar(SnackBar(content: Text('PDF mentve: $name')));
+      }
+      return;
+    }
+    await FileManager.exportFile(name, bytes, context: context);
   }
 
   /// Exports the current note as an SBA (Saber Archive) file.
