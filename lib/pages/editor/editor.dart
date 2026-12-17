@@ -21,6 +21,7 @@ import 'package:saber/components/canvas/canvas.dart';
 import 'package:saber/components/canvas/canvas_gesture_detector.dart';
 import 'package:saber/components/canvas/canvas_image.dart';
 import 'package:saber/components/canvas/image/editor_image.dart';
+import 'package:saber/components/canvas/palm_rejection.dart';
 import 'package:saber/components/canvas/save_indicator.dart';
 import 'package:saber/components/editor/read_only_banner.dart';
 import 'package:saber/components/theming/adaptive_alert_dialog.dart';
@@ -768,6 +769,8 @@ class EditorState extends State<Editor> {
     setState(() {
       if (currentTool is Pen) {
         final newStroke = (currentTool as Pen).onDragEnd();
+        // Poszol: tenyérnyom (a tenyérvédelem eldobta) — nem kerül a lapra.
+        if (PalmFilter.discardPalmStroke) return;
         if (newStroke == null) return;
         if (newStroke.isEmpty) return;
 
