@@ -61,6 +61,9 @@ jobs:
           set +e
           { echo "== df"; df -h / /tmp; echo "== flutter"; which flutter; flutter --version; } > build.log 2>&1
           flutter config --no-cli-animations >> build.log 2>&1
+          echo "== kézírás-tesztek" >> build.log
+          flutter test test/poszol_ocr_test.dart >> build.log 2>&1
+          echo "OCR_TEST_EXIT=$?" >> build.log
           flutter build apk --target-platform android-arm64 --dart-define=UPDATE_CHECK=false >> build.log 2>&1
           echo "BUILD_EXIT=$?" >> build.log
           { echo "== df after"; df -h / /tmp; } >> build.log 2>&1

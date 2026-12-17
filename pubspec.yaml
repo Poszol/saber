@@ -52,6 +52,8 @@ dependencies:
   perfect_freehand: ^2.5.1
 
   path_provider: ^2.0.11
+  # Poszol: handwriting recognition (Google ML Kit digital ink, on the device)
+  google_mlkit_digital_ink_recognition: ^1.0.3
 
   flutter_secure_storage: ^11.0.0
 

@@ -11,6 +11,7 @@ import 'package:saber/components/canvas/image/editor_image.dart';
 import 'package:saber/components/canvas/inner_canvas.dart';
 import 'package:saber/components/canvas/pencil_shader.dart';
 import 'package:saber/data/editor/editor_exporter.dart';
+import 'package:saber/data/poszol_ocr.dart';
 import 'package:saber/data/tools/laser_pointer.dart';
 import 'package:sbn/has_size.dart';
 
@@ -60,6 +61,11 @@ class EditorPage extends ChangeNotifier implements HasSize {
   final QuillStruct quill;
 
   EditorImage? backgroundImage;
+
+  /// Poszol: the handwriting recognized on this page, line by line
+  /// (shown in small grey letters under each line; not saved in the note file,
+  /// it lives in the recognizer's own index, see poszol_ocr.dart).
+  List<OcrLine> ocrLines = const [];
 
   bool get isEmpty =>
       strokes.isEmpty &&

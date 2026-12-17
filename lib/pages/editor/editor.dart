@@ -40,6 +40,7 @@ import 'package:saber/data/extensions/change_notifier_extensions.dart';
 import 'package:saber/data/extensions/matrix4_extensions.dart';
 import 'package:saber/data/file_manager/file_manager.dart';
 import 'package:saber/data/nextcloud/saber_syncer.dart';
+import 'package:saber/data/poszol_ocr.dart';
 import 'package:saber/data/poszol_pdf_naming.dart';
 import 'package:saber/data/prefs.dart';
 import 'package:saber/data/tools/_tool.dart';
@@ -165,6 +166,78 @@ class EditorState extends State<Editor> {
 
   ValueNotifier<SavingState> savingState = ValueNotifier(SavingState.saved);
   Timer? _delayedSaveTimer;
+
+  // ---- Poszol: handwriting recognition --------------------------------------
+  Timer? _ocrTimer;
+  var _ocrRunning = false, _ocrAgain = false;
+  String? _ocrPath;
+
+  /// Shows the lines remembered for this note at once, then reads the rest.
+  Future<void> _ocrOpen() async {
+    if (!PoszolOcr.supported) return;
+    final path = coreInfo.filePath;
+    final remembered = await PoszolOcr.linesOf(path);
+    if (!mounted || coreInfo.filePath != path) return;
+    for (var i = 0; i < coreInfo.pages.length && i < remembered.length; i++) {
+      coreInfo.pages[i].ocrLines = remembered[i];
+      coreInfo.pages[i].redrawStrokes();
+    }
+    _ocrPath = path;
+    _ocrSoon(const Duration(milliseconds: 300));
+  }
+
+  /// Reads the handwriting again a moment after the writing stops.
+  void _ocrSoon([Duration delay = const Duration(milliseconds: 1200)]) {
+    if (!PoszolOcr.supported) return;
+    _ocrTimer?.cancel();
+    _ocrTimer = Timer(delay, _ocrRun);
+  }
+
+  Future<void> _ocrRun() async {
+    if (!mounted) return;
+    if (Pen.currentStroke != null) return _ocrSoon();
+    if (_ocrRunning) {
+      _ocrAgain = true;
+      return;
+    }
+    _ocrRunning = true;
+    try {
+      final pages = <List<OcrLine>>[];
+      for (var i = 0; i < coreInfo.pages.length; i++) {
+        final page = coreInfo.pages[i];
+        final lines = await PoszolOcr.readPage(
+          List.of(page.strokes),
+          pageSize: page.size,
+        );
+        if (!mounted) return;
+        if (lines == null) return; // the recognizer is not ready yet
+        if (i >= coreInfo.pages.length || coreInfo.pages[i] != page) {
+          _ocrAgain = true; // the pages changed meanwhile
+          return;
+        }
+        final old = page.ocrLines;
+        final same =
+            old.length == lines.length &&
+            [for (var k = 0; k < old.length; k++) k].every(
+              (k) => old[k].sig == lines[k].sig && old[k].text == lines[k].text,
+            );
+        if (!same) {
+          page.ocrLines = lines;
+          page.redrawStrokes();
+        }
+        pages.add(lines);
+      }
+      final path = coreInfo.filePath;
+      await PoszolOcr.remember(path, pages, oldPath: _ocrPath);
+      _ocrPath = path;
+    } finally {
+      _ocrRunning = false;
+      if (_ocrAgain && mounted) {
+        _ocrAgain = false;
+        _ocrSoon();
+      }
+    }
+  }
   Timer? _watchServerTimer;
 
   // used to prevent accidentally drawing when pinch zooming
@@ -248,6 +321,8 @@ class EditorState extends State<Editor> {
       quillFocus.value = coreInfo.pages[pageIndex].quill
         ..focusNode.requestFocus();
     }
+
+    unawaited(_ocrOpen());
 
     if (coreInfo.filePath == Whiteboard.filePath &&
         stows.autoClearWhiteboardOnExit.value &&
@@ -981,6 +1056,7 @@ class EditorState extends State<Editor> {
   }
 
   void autosaveAfterDelay() {
+    _ocrSoon(); // Poszol: read the changed handwriting
     if (history.isCurrentStateSaved) return cancelAutosaveAndMarkSaved();
 
     late final void Function() callback;
@@ -2168,6 +2244,7 @@ class EditorState extends State<Editor> {
     DynamicMaterialApp.removeFullscreenListener(_setState);
 
     _delayedSaveTimer?.cancel();
+    _ocrTimer?.cancel();
     _watchServerTimer?.cancel();
     _lastSeenPointerCountTimer?.cancel();
 

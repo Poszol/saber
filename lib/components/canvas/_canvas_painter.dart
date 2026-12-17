@@ -52,6 +52,7 @@ class CanvasPainter extends CustomPainter {
     _drawHighlighterStrokes(canvas, canvasRect);
     _drawNonHighlighterStrokes(canvas);
     for (final stroke in laserStrokes) _drawLaserStroke(canvas, stroke);
+    _drawRecognizedText(canvas);
     _drawCurrentStroke(canvas);
     _drawDetectedShape(canvas);
     _drawSelection(canvas);
@@ -252,6 +253,36 @@ class CanvasPainter extends CustomPainter {
 
   static const double _pageIndicatorFontSize = 20;
   static const double _pageIndicatorPadding = 5;
+  /// Poszol: the recognized handwriting, in small grey letters under each line.
+  void _drawRecognizedText(Canvas canvas) {
+    for (final line in page.ocrLines) {
+      final fontSize = (line.rect.height * 0.38).clamp(9.0, 18.0);
+      final builder =
+          ui.ParagraphBuilder(
+              ui.ParagraphStyle(textDirection: .ltr, maxLines: 2, ellipsis: '…'),
+            )
+            ..pushStyle(
+              ui.TextStyle(
+                color: Colors.black.withInversion(invert).withValues(alpha: 0.45),
+                fontSize: fontSize,
+                fontFamily: defaultTextStyle.fontFamily,
+                fontFamilyFallback: defaultTextStyle.fontFamilyFallback,
+              ),
+            )
+            ..addText(line.text);
+      final paragraph = builder.build()
+        ..layout(
+          ui.ParagraphConstraints(
+            width: max(line.rect.width, page.size.width - line.rect.left - 8),
+          ),
+        );
+      canvas.drawParagraph(
+        paragraph,
+        Offset(line.rect.left, line.rect.bottom + 2),
+      );
+    }
+  }
+
   void _drawPageIndicator(Canvas canvas, Size pageSize) {
     if (!showPageIndicator) return;
 

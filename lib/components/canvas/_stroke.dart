@@ -310,6 +310,12 @@ class Stroke {
     return svgPoints.isNotEmpty ? 'M${svgPoints.join('L')}' : '';
   }
 
+  /// Poszol: the points as plain offsets, for the handwriting recognizer.
+  List<Offset> get inkOffsets => [
+    for (final point in points)
+      if (point.isFinite) Offset(point.x, point.y),
+  ];
+
   double get maxY {
     return points.isEmpty ? 0 : points.map((point) => point.y).reduce(max);
   }
